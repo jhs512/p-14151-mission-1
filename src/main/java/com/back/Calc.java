@@ -1,8 +1,11 @@
 package com.back;
 
+import java.util.Arrays;
+
 public class Calc {
 
-    public static Object run(String s) {
-        return new Object(); // for init
+    public static int run(String s) {
+        int[] operands = Arrays.stream(s.split(" \\+ ")).mapToInt(Integer::parseInt).toArray();
+        return operands[0]+operands[1];
     }
 }
