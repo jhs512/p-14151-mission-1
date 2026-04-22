@@ -5,6 +5,7 @@ import java.util.Arrays;
 public class Calc {
     static final String ADD = "+";
     static final String SUB = "-";
+    static final String MULT = "*";
 
     public static int run(String s) {
         String[] items = s.split(" ");
@@ -16,6 +17,7 @@ public class Calc {
             switch (items[i*2-1]) {
                 case ADD -> lop += rop;
                 case SUB -> lop -= rop;
+                case MULT -> lop *= rop;
                 default -> {}
             }
         }
