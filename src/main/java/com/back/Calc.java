@@ -8,12 +8,19 @@ public class Calc {
 
     public static int run(String s) {
         String[] items = s.split(" ");
+        int len = items.length;
         int lop = Integer.parseInt(items[0]);
-        int rop = Integer.parseInt(items[2]);
-        switch(items[1]) {
-            case ADD: return lop + rop;
-            case SUB: return lop - rop;
-            default: return -1;
+        int rop;
+        for(int i=1; i<=len/2; i++) {
+            rop = Integer.parseInt(items[i * 2]);
+            switch (items[i*2-1]) {
+                case ADD:
+                    lop += rop; break;
+                case SUB:
+                    lop -= rop; break;
+                default: {}
+            }
         }
+        return lop;
     }
 }
