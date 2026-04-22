@@ -14,11 +14,9 @@ public class Calc {
         for(int i=1; i<=len/2; i++) {
             rop = Integer.parseInt(items[i * 2]);
             switch (items[i*2-1]) {
-                case ADD:
-                    lop += rop; break;
-                case SUB:
-                    lop -= rop; break;
-                default: {}
+                case ADD -> lop += rop;
+                case SUB -> lop -= rop;
+                default -> {}
             }
         }
         return lop;
